@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check kidsverse-app.js && node --check speaksmart-ai.js && node --check api/speaking-feedback.js && node --check api/staff-login.js && node --check attendance.js && node --check api/attendance.js && node --check lib/attendance-core.js && node --check lib/attendance-db.js",
+    "check": "node --check kidsverse-app.js && node --check speaksmart-ai.js && node --check api/speaking-feedback.js && node --check api/staff-login.js && node --check attendance.js && node --check api/attendance.js && node --check lib/attendance-core.js && node --check lib/attendance-db.js && node --check api/admission-bookings.js && node --check lib/admissions-db.js && node --check admission-booking.js && node --check founder-admissions.js",
     "test:attendance": "node --test tests/attendance-core.test.js tests/attendance-api.test.js",
     "test:attendance:browser": "node --test tests/attendance-browser.test.js",
+    "test:admissions": "node --test tests/admission-bookings-rules.test.js",
     "attendance:preview": "node scripts/attendance-preview.js",
     "attendance:admin": "node scripts/attendance-admin.js",
-    "attendance:migrate": "node scripts/attendance-migrate.js"
+    "attendance:migrate": "node scripts/attendance-migrate.js",
+    "admissions:migrate": "node scripts/admissions-migrate.js"
   },
   "dependencies": {
     "pg": "^8.13.1"
