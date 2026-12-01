@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Reserve a Kidsverse School priority admission interaction for the 2027–28 session. Playway, Nursery, LKG and UKG." />
+    <meta name="theme-color" content="#16a6b5" />
+    <title>2027–28 Priority Admission Slots | Kidsverse School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admission-booking.css" />
+  </head>
+  <body class="admission-booking-page">
+    <div class="admission-banner"><strong>📣 2027–28 advance admission slots now open</strong><span>Playway • Nursery • LKG • UKG</span></div>
+    <header class="site-header admission-header">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Kidsverse School logo" /><span><strong>Kidsverse</strong><small>School Rehan</small></span></a>
+      <nav class="nav-links" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="index.html#programs">Programmes</a><a href="activities.html">Life at Kidsverse</a><a href="contact.html">Contact</a></nav>
+      <a class="header-cta" href="#booking">Book Priority Slot</a>
+    </header>
+
+    <main>
+      <section class="admission-hero">
+        <div class="campaign-copy">
+          <span class="urgency-chip">⏱ Early access • Limited class-wise slots</span>
+          <p class="missed-message">Many families missed their preferred class last year.</p>
+          <h1>Reserve your child’s <mark>2027–28</mark> admission interaction early.</h1>
+          <p class="campaign-lead">Advance requests are now open for Playway to UKG. Choose a convenient visit slot and let your child meet Kidsverse gently.</p>
+          <img src="assets/Hero.png" alt="A joyful Kidsverse learner" />
+          <div class="trust-strip" aria-label="Booking reassurance"><span>✓ <strong>No payment required</strong></span><span>✓ <strong>School confirms your visit</strong></span><span>✓ <strong>Limited age-wise seats</strong></span></div>
+        </div>
+
+        <section class="priority-booking-card" id="booking" aria-labelledby="booking-title">
+          <div class="booking-card-head"><span aria-hidden="true">▣</span><div><p>Priority booking</p><h2 id="booking-title">Book an Admission Slot</h2></div></div>
+          <ol class="booking-progress" aria-label="Booking progress"><li class="is-active"><span>1</span>Child</li><li><span>2</span>Visit</li><li><span>3</span>Confirm</li></ol>
+
+          <form id="admissionBookingForm" novalidate>
+            <div class="booking-fields">
+              <label><span>Parent name</span><input name="parentName" autocomplete="name" maxlength="120" required placeholder="Parent / guardian name" /></label>
+              <label><span>Mobile number</span><input name="mobileNumber" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" required placeholder="10-digit mobile number" /></label>
+              <label class="wide"><span>Child name</span><input name="childName" maxlength="120" required placeholder="Child’s name" /></label>
+            </div>
+
+            <fieldset class="booking-group"><legend>Select class</legend><div class="class-options">
+              <label><input type="radio" name="className" value="Playway" required /><span>🌱<strong>Playway</strong></span></label>
+              <label><input type="radio" name="className" value="Nursery" /><span>🧸<strong>Nursery</strong></span></label>
+              <label><input type="radio" name="className" value="LKG" /><span>📖<strong>LKG</strong></span></label>
+              <label><input type="radio" name="className" value="UKG" /><span>🎓<strong>UKG</strong></span></label>
+            </div></fieldset>
+
+            <fieldset class="booking-group"><legend>Visit purpose</legend><div class="purpose-options">
+              <label><input type="radio" name="visitPurpose" value="school_tour" required /><span><strong>🏫 School Tour</strong><small>See the learning spaces</small></span></label>
+              <label><input type="radio" name="visitPurpose" value="parent_counselling" /><span><strong>👥 Parent Counselling</strong><small>Discuss readiness and class fit</small></span></label>
+              <label><input type="radio" name="visitPurpose" value="child_interaction" /><span><strong>🙂 Child Interaction</strong><small>A warm, pressure-free meeting</small></span></label>
+            </div></fieldset>
+
+            <div class="availability-note" data-availability-note><strong>Choose a visit purpose</strong><span>Available dates and times will appear here.</span></div>
+
+            <fieldset class="booking-group slot-group" disabled data-date-fieldset><legend>Preferred date</legend><div class="date-options" data-date-options></div></fieldset>
+            <fieldset class="booking-group slot-group" disabled data-time-fieldset><legend>Preferred time</legend><div class="time-period"><span>Morning</span><div class="time-options" data-morning-times></div></div><div class="time-period"><span>Evening</span><div class="time-options" data-evening-times></div></div></fieldset>
+
+            <label class="note-field"><span>Anything our team should know? <small>Optional</small></span><textarea name="parentNote" maxlength="500" placeholder="Settling concerns, questions or support your child may need"></textarea></label>
+            <label class="consent-field"><input type="checkbox" name="consent" required /><span>I agree that Kidsverse may contact me to confirm this admission interaction.</span></label>
+            <p class="form-error" data-form-error role="alert" hidden></p>
+            <button class="reserve-button" type="submit" data-submit-button>Reserve Priority Slot <span>→</span></button>
+            <p class="no-payment-note">ⓘ No payment now. Our admission team will confirm your visit.</p>
+          </form>
+
+          <section class="booking-success" data-booking-success hidden aria-live="polite">
+            <span class="success-icon">✓</span><p class="success-kicker">Request saved</p><h2>Your priority slot request is ready.</h2>
+            <p data-success-summary></p><div class="reference-box"><span>Reference number</span><strong data-reference-code></strong></div>
+            <a class="whatsapp-share-button" data-whatsapp-share target="_blank" rel="noopener noreferrer">Share details on WhatsApp</a>
+            <p>Share the saved request with our admission team for faster confirmation.</p>
+            <button type="button" class="book-another-button" data-book-another>Book another child</button>
+          </section>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Kidsverse School Rehan</span><span>2027–28 priority admission interactions</span></footer>
+    <script type="module" src="admission-booking.js"></script>
+  </body>
+</html>
