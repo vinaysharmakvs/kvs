@@ -1,0 +1,15 @@
+User-agent: *
+Disallow: /kvs-staff-access.html
+Disallow: /admin-attendance.html
+Disallow: /teacher-attendance.html
+Disallow: /teacher-assessment.html
+Disallow: /teacher-reading-assessment.html
+Disallow: /teacher-resource-center.html
+Disallow: /student-assessment.html
+Disallow: /founder-admissions.html
+Disallow: /quick-test.html
+Disallow: /tests/tense-test.html
+Disallow: /after-school/speaksmart-ai.html
+
+Sitemap: https://www.kidsverseschool.com/sitemap.xml
+
