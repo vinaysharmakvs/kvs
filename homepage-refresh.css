@@ -1,0 +1,153 @@
+/* Homepage only: concise photo-led layout inspired by the admission booking page. */
+.index-page .home-hero {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 52px);
+  min-height: 0;
+  padding: clamp(30px, 4vw, 54px) 0;
+}
+.index-page .home-hero .about-hero-copy h1 { font-size: clamp(3rem, 5.3vw, 5.4rem); }
+.index-page .home-hero .about-hero-visual img {
+  height: clamp(300px, 36vw, 470px);
+  border-radius: 32px;
+  object-fit: cover;
+}
+.index-page .home-hero .hero-actions { gap: 12px; }
+.index-page .home-hero .hero-actions > a { min-height: 54px; }
+.index-page .program-roadmap-section { padding-top: 24px; }
+.index-page .program-roadmap-section .section-heading { margin-bottom: 18px; }
+.index-page .program-roadmap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.index-page .program-roadmap:has(.stonefield-grade-card) { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.index-page .program-roadmap .stonefield-grade-card {
+  align-content: center; min-height: 190px; padding: 24px;
+  background: linear-gradient(145deg,#e7f8f4,#fff1c7);
+}
+.index-page .program-roadmap .stonefield-grade-card strong { font-size: 1.7rem; }
+.index-page .program-roadmap .stonefield-grade-card small { line-height: 1.5; }
+.index-page .program-roadmap a {
+  min-height: 0;
+  padding: 0 0 18px;
+  overflow: hidden;
+  border-radius: 24px;
+  text-decoration: none;
+}
+.index-page .program-roadmap a img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.index-page .program-roadmap a span,
+.index-page .program-roadmap a strong,
+.index-page .program-roadmap a small { margin-inline: 18px; }
+.index-page .program-roadmap a span { margin-top: 16px; }
+.index-page .home-after-school-link {
+  display: block;
+  width: fit-content;
+  margin: 18px auto 0;
+  color: #087f77;
+  font-weight: 900;
+  text-align: center;
+}
+.index-page .home-life-section { padding-top: 34px; }
+.index-page .home-life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.index-page .home-life-grid a {
+  position: relative;
+  min-height: 230px;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+.index-page .home-life-grid img {
+  width: 100%; height: 230px; object-fit: cover; transition: transform .25s ease;
+}
+.index-page .home-life-grid a:hover img { transform: scale(1.04); }
+.index-page .home-life-grid span {
+  position: absolute; left: 14px; bottom: 14px;
+  padding: 9px 14px; border-radius: 999px;
+  color: var(--ink); background: rgba(255,255,255,.93); font-weight: 900;
+}
+.index-page .home-founders-section {
+  display: grid; grid-template-columns: 1fr .85fr; align-items: center;
+  gap: 32px; padding: clamp(24px,4vw,42px); border-radius: 30px;
+  background: linear-gradient(120deg,#fff4db,#e8fbf5);
+}
+.index-page .home-founders-copy h2,
+.index-page .home-booking-cta h2 { font-size: clamp(1.8rem,3vw,3rem); line-height: 1.05; }
+.index-page .home-founders-copy p:not(.eyebrow),
+.index-page .home-booking-cta p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
+.index-page .home-founder-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.index-page .home-founder-photos img {
+  width: 100%; height: 280px; object-fit: cover; object-position: center 25%;
+  border-radius: 22px; background: white;
+}
+.index-page .home-booking-cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: clamp(26px,4vw,44px); border-radius: 30px;
+  color: #fff; background: linear-gradient(110deg,#087f77,#19a99c);
+}
+.index-page .home-booking-cta .eyebrow,
+.index-page .home-booking-cta h2,
+.index-page .home-booking-cta p { color: #fff !important; }
+.index-page .home-booking-cta > div { max-width: 760px; }
+.index-page .home-booking-cta .primary-button { flex: 0 0 auto; background: var(--coral); color: #fff; }
+.index-page .home-next-journey {
+  position: relative; display: grid; grid-template-columns: 1fr .9fr; align-items: center;
+  gap: clamp(28px,5vw,72px); padding: clamp(28px,5vw,64px);
+  overflow: hidden; border: 1px solid rgba(17,104,100,.13); border-radius: 34px;
+  background: radial-gradient(circle at 85% 20%,rgba(201,236,255,.68),transparent 32%),
+    radial-gradient(circle at 12% 20%,rgba(255,216,111,.5),transparent 34%),
+    linear-gradient(130deg,#fff7df,#edfff8 70%,#f0f9ff);
+}
+.index-page .next-journey-copy { position: relative; z-index: 2; }
+.index-page .next-journey-copy h2 { max-width: 700px; font-size: clamp(2rem,4.3vw,4.2rem); line-height: .98; color: #124b44; }
+.index-page .next-journey-copy > p:not(.eyebrow) { max-width: 650px; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
+.index-page .journey-switcher { display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 12px; }
+.index-page .journey-switcher button { border:1px solid rgba(17,104,100,.17); border-radius:999px; padding:10px 16px; color:#15544d; background:#fff; font:inherit; font-weight:900; cursor:pointer; transition:.18s ease; }
+.index-page .journey-switcher button:hover { transform:translateY(-2px); }
+.index-page .journey-switcher button.is-active { color:#fff; background:#078d84; box-shadow:0 8px 20px rgba(7,141,132,.2); }
+.index-page .journey-detail { display:grid; gap:3px; min-height:72px; max-width:520px; margin-bottom:18px; padding:14px 17px; border-left:4px solid #ffb935; border-radius:0 15px 15px 0; background:rgba(255,255,255,.64); }
+.index-page .journey-detail strong { color:#124b44; font-size:1.08rem; }
+.index-page .journey-detail span { color:var(--muted); line-height:1.4; }
+.index-page .next-school-link { background:var(--coral); color:#fff; }
+.index-page .next-journey-visual { position:relative; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:340px; padding:30px; isolation:isolate; }
+.index-page .next-journey-visual::before { content:""; position:absolute; inset:8% 4%; z-index:-2; border-radius:50%; background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.22)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.8); }
+.index-page .journey-orbit { position:absolute; z-index:-1; border:1px dashed rgba(15,142,131,.28); border-radius:50%; }
+.index-page .orbit-one { inset:12% 10%; transform:rotate(-13deg); }
+.index-page .orbit-two { inset:23% 17%; transform:rotate(19deg); border-color:rgba(255,173,55,.45); }
+.index-page .journey-node { display:grid; justify-items:center; align-content:center; gap:8px; width:min(44%,210px); aspect-ratio:1; padding:18px; border:1px solid rgba(28,81,82,.12); border-radius:30px; background:rgba(255,255,255,.88); text-align:center; box-shadow:0 24px 60px rgba(31,49,66,.12); transition:transform .28s ease,box-shadow .28s ease; }
+.index-page .journey-node:hover { transform:translateY(-7px) rotate(-1deg); box-shadow:0 30px 65px rgba(31,49,66,.18); }
+.index-page .journey-node img { width:68px; height:68px; object-fit:contain; }
+.index-page .journey-node strong { color:#153a50; font-family:"Baloo 2","Nunito",sans-serif; font-size:1.25rem; }
+.index-page .journey-node small { color:var(--muted); font-weight:800; }
+.index-page .journey-node-stonefield { background:linear-gradient(145deg,#fff,#f1f9ff); }
+.index-page .stonefield-mark { display:grid; place-items:center; width:68px; height:68px; border-radius:22px 22px 22px 6px; color:#fff; background:linear-gradient(145deg,#184d69,#20a6a0); font-family:"Baloo 2",sans-serif; font-size:1.5rem; font-weight:900; }
+.index-page .journey-connector { color:#ff8061; font-size:2.2rem; font-weight:900; animation:journey-nudge 1.8s ease-in-out infinite; }
+.index-page .journey-spark { position:absolute; color:#ffb52d; font-size:2rem; animation:spark-float 2.4s ease-in-out infinite; }
+.index-page .spark-one { top:8%; left:25%; }.index-page .spark-two { right:5%; bottom:12%; color:#15998e; animation-delay:.5s; }
+.index-page [data-active-journey="grow"] .journey-node-stonefield { transform:translateY(-6px) scale(1.04); box-shadow:0 28px 60px rgba(13,137,128,.2); }
+.index-page [data-active-journey="start"] .journey-node-kidsverse { transform:translateY(-6px) scale(1.04); }
+@keyframes journey-nudge { 50% { transform:translateX(5px); } }
+@keyframes spark-float { 50% { transform:translateY(-7px) rotate(16deg); } }
+@media (prefers-reduced-motion: reduce) { .index-page .journey-connector,.index-page .journey-spark { animation:none; } }
+@media (max-width: 760px) {
+  .index-page .program-roadmap,
+  .index-page .program-roadmap:has(.stonefield-grade-card) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .index-page .program-roadmap a img { height: 150px; }
+  .index-page .program-roadmap .stonefield-grade-card { min-height: 150px; padding: 16px; }
+  .index-page .home-life-grid { grid-template-columns: 1fr; }
+  .index-page .home-life-grid a, .index-page .home-life-grid img { min-height: 190px; height: 190px; }
+  .index-page .home-founders-section { grid-template-columns: 1fr; }
+  .index-page .home-founder-photos img { height: 230px; }
+  .index-page .home-booking-cta { align-items: stretch; flex-direction: column; }
+  .index-page .home-booking-cta .primary-button { width: 100%; }
+  .index-page .home-next-journey { grid-template-columns:1fr; gap:8px; padding:24px 18px; }
+  .index-page .next-journey-copy h2 { font-size:clamp(2rem,9vw,3rem); }
+  .index-page .next-journey-visual { min-height:250px; padding:18px 6px; }
+  .index-page .journey-node { width:42%; padding:12px; border-radius:22px; }
+  .index-page .journey-node img,.index-page .stonefield-mark { width:52px;height:52px; }
+  .index-page .journey-node strong { font-size:1.05rem; }
+  .index-page .journey-node small { font-size:.74rem; }
+}
