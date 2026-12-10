@@ -64,10 +64,14 @@ async function leaveConflicts(db,teacherId,startDay,endDay,excludeId=null) {
    JOIN kv_attendance.staff s ON s.id=l.teacher_id WHERE l.teacher_id <> $1 AND l.status IN ('pending','approved')
    AND l.start_day <= $3::date AND l.end_day >= $2::date${excluded} ORDER BY s.name,l.start_day`,params)).rows;
 }
-async function monthlySummary(db,teacherId,month) {
+async function monthlySummary(db,teacherId,month,today) {
  const start=`${month}-01`;
  const {rows:[totals]}=await db.query(`SELECT count(*)::int AS present, COALESCE(SUM(CASE WHEN status='late' THEN 1 ELSE 0 END),0)::int AS late
    FROM kv_attendance.entries WHERE teacher_id=$1 AND day >= $2::date AND day < ($2::date + interval '1 month')`,[teacherId,start]);
+ const {rows:[leave]}=await db.query(`SELECT COALESCE(SUM(paid_days),0)::int AS paid_leave,
+   COALESCE(SUM(salary_deduction_days),0)::int AS deduction_leave
+   FROM kv_attendance.leave_requests WHERE teacher_id=$1 AND status='approved'
+   AND start_day >= $2::date AND start_day < ($2::date + interval '1 month')`,[teacherId,start]);
  let automaticLeaves=0;
  try{
   const {rows:[deductions]}=await db.query('SELECT count(*)::int AS automatic_leaves FROM kv_attendance.automatic_leave_deductions WHERE teacher_id=$1 AND month=$2',[teacherId,start]);
@@ -77,7 +81,37 @@ async function monthlySummary(db,teacherId,month) {
   // not yet received the optional automatic-leave migration.
   if(error?.code!=='42P01')throw error;
  }
- return {month,present:totals.present,late:totals.late,allowedLeaves:1,automaticLeaves};
+ const end=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),0)).toISOString().slice(0,10);
+ const asOf=end<today?end:today;
+ const entries=(await db.query(`SELECT day::text,status FROM kv_attendance.entries WHERE teacher_id=$1
+   AND day >= $2::date AND day <= $3::date`,[teacherId,start,asOf])).rows;
+ const entryByDay=new Map(entries.map(record=>[record.day,record]));
+ const [scheduleRows,overrideRows,holidayRows,leaveRows]=await Promise.all([
+  db.query(`SELECT v.effective_from::text,d.weekday FROM kv_attendance.schedule_versions v
+    JOIN kv_attendance.schedule_days d ON d.version_id=v.id WHERE v.teacher_id=$1 AND v.effective_from<=$2::date
+    ORDER BY v.effective_from`,[teacherId,asOf]),
+  db.query('SELECT day::text,day_off FROM kv_attendance.overrides WHERE teacher_id=$1 AND day >= $2::date AND day <= $3::date',[teacherId,start,asOf]),
+  db.query('SELECT day::text FROM kv_attendance.school_holidays WHERE day >= $1::date AND day <= $2::date',[start,asOf]),
+  db.query(`SELECT start_day::text,end_day::text FROM kv_attendance.leave_requests WHERE teacher_id=$1 AND status='approved'
+    AND start_day <= $3::date AND end_day >= $2::date`,[teacherId,start,asOf])
+ ]);
+ const versions=[];
+ for(const rule of scheduleRows.rows){let version=versions.find(item=>item.effectiveFrom===rule.effective_from);if(!version){version={effectiveFrom:rule.effective_from,weekdays:new Set()};versions.push(version);}version.weekdays.add(rule.weekday);}
+ const overrides=new Map(overrideRows.rows.map(item=>[item.day,item.day_off]));
+ const holidays=new Set(holidayRows.rows.map(item=>item.day));
+ let scheduledDays=0,absent=0;
+ for(let cursor=new Date(`${start}T12:00:00Z`);cursor.toISOString().slice(0,10)<=asOf;cursor.setUTCDate(cursor.getUTCDate()+1)){
+  const day=cursor.toISOString().slice(0,10),weekday=cursor.getUTCDay()||7;
+  const secondSaturday=weekday===6&&cursor.getUTCDate()>=8&&cursor.getUTCDate()<=14;
+  const approvedLeave=leaveRows.rows.some(leave=>leave.start_day<=day&&leave.end_day>=day);
+  if(holidays.has(day)||secondSaturday||approvedLeave||overrides.get(day)===true)continue;
+  const overridden=overrides.has(day);
+  const version=[...versions].reverse().find(item=>item.effectiveFrom<=day);
+  const scheduled=overridden||(version&&version.weekdays.has(weekday));
+  if(scheduled){scheduledDays++;if(day<today&&!entryByDay.has(day))absent++;}
+ }
+ return {month,present:totals.present,late:totals.late,absent,scheduledDays,paidLeaveDays:leave.paid_leave,
+   salaryDeductionLeaveDays:leave.deduction_leave,automaticLeaves,allowedLeaves:1};
 }
 async function syncAutomaticLeaveDeductions(db,teacherId,day) {
  const month=day.slice(0,7),start=`${month}-01`;
@@ -237,7 +271,7 @@ return async function handler(req,res) {
   insist(staff.role==='admin','Administrator access required.',403);
   if(body.action==='dashboard') {
    const day=dateValue(body.day||today),month=monthValue(body.month||day.slice(0,7));const teachers=(await pool.query("SELECT id,name,active FROM kv_attendance.staff WHERE role='teacher' AND (created_at AT TIME ZONE 'Asia/Kolkata')::date<=$1 ORDER BY name",[day])).rows;
-   const rows=await Promise.all(teachers.map(async t=>({...t,schedule:await schedule(pool,t.id,day),entry:await entry(pool,t.id,day),monthly:await monthlySummary(pool,t.id,month)})));
+   const rows=await Promise.all(teachers.map(async t=>({...t,schedule:await schedule(pool,t.id,day),entry:await entry(pool,t.id,day),monthly:await monthlySummary(pool,t.id,month,today)})));
    const requests=(await pool.query(`SELECT r.*, r.requested_checked_in_at AT TIME ZONE 'Asia/Kolkata' AS requested_local_time,
       e.day::text, e.checked_in_at AS original_checked_in_at, e.status AS original_status, s.name AS teacher_name
       FROM kv_attendance.on_time_requests r
