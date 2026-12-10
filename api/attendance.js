@@ -64,7 +64,6 @@ async function leaveConflicts(db,teacherId,startDay,endDay,excludeId=null) {
    JOIN kv_attendance.staff s ON s.id=l.teacher_id WHERE l.teacher_id <> $1 AND l.status IN ('pending','approved')
    AND l.start_day <= $3::date AND l.end_day >= $2::date${excluded} ORDER BY s.name,l.start_day`,params)).rows;
 }
-async function monthlySummary(db,teacherId,month,today) {
 async function monthlySummary(db,teacherId,month,today,isActive=true) {
  const start=`${month}-01`;
  const {rows:[totals]}=await db.query(`SELECT count(*)::int AS present, COALESCE(SUM(CASE WHEN status='late' THEN 1 ELSE 0 END),0)::int AS late
@@ -76,13 +75,10 @@ async function monthlySummary(db,teacherId,month,today,isActive=true) {
    COALESCE(SUM(salary_deduction_days),0)::int AS deduction_leave
    FROM kv_attendance.leave_requests WHERE teacher_id=$1 AND status='approved'
    AND start_day >= $2::date AND start_day < ($2::date + interval '1 month')`,[teacherId,start]);
- let automaticLeaves=0;
  let automaticLeaves=0,automaticLeaveDates=[];
  try{
-  const {rows:[deductions]}=await db.query('SELECT count(*)::int AS automatic_leaves FROM kv_attendance.automatic_leave_deductions WHERE teacher_id=$1 AND month=$2',[teacherId,start]);
-  automaticLeaves=deductions.automatic_leaves;
-  const {rows:deductions}=await db.query('SELECT leave_date::text FROM kv_attendance.automatic_leave_deductions WHERE teacher_id=$1 AND month=$2 ORDER BY leave_date',[teacherId,start]);
-  automaticLeaveDates=deductions.map(item=>item.leave_date);automaticLeaves=automaticLeaveDates.length;
+  const {rows:leaveDeductions}=await db.query('SELECT leave_date::text FROM kv_attendance.automatic_leave_deductions WHERE teacher_id=$1 AND month=$2 ORDER BY leave_date',[teacherId,start]);
+  automaticLeaveDates=leaveDeductions.map(item=>item.leave_date);automaticLeaves=automaticLeaveDates.length;
  }catch(error){
   // Let teachers continue to view attendance if an older database branch has
   // not yet received the optional automatic-leave migration.
@@ -101,13 +97,11 @@ async function monthlySummary(db,teacherId,month,today,isActive=true) {
   db.query('SELECT day::text FROM kv_attendance.school_holidays WHERE day >= $1::date AND day <= $2::date',[start,asOf]),
   db.query(`SELECT start_day::text,end_day::text FROM kv_attendance.leave_requests WHERE teacher_id=$1 AND status='approved'
     AND start_day <= $3::date AND end_day >= $2::date`,[teacherId,start,asOf])
-    AND start_day <= $3::date AND end_day >= $2::date`,[teacherId,start,end])
  ]);
  const versions=[];
  for(const rule of scheduleRows.rows){let version=versions.find(item=>item.effectiveFrom===rule.effective_from);if(!version){version={effectiveFrom:rule.effective_from,weekdays:new Set()};versions.push(version);}version.weekdays.add(rule.weekday);}
  const overrides=new Map(overrideRows.rows.map(item=>[item.day,item.day_off]));
  const holidays=new Set(holidayRows.rows.map(item=>item.day));
- let scheduledDays=0,absent=0;
  let scheduledDays=0;const absentDates=[];
  for(let cursor=new Date(`${start}T12:00:00Z`);cursor.toISOString().slice(0,10)<=asOf;cursor.setUTCDate(cursor.getUTCDate()+1)){
   const day=cursor.toISOString().slice(0,10),weekday=cursor.getUTCDay()||7;
@@ -117,11 +111,8 @@ async function monthlySummary(db,teacherId,month,today,isActive=true) {
   const overridden=overrides.has(day);
   const version=[...versions].reverse().find(item=>item.effectiveFrom<=day);
   const scheduled=overridden||(version&&version.weekdays.has(weekday));
-  if(scheduled){scheduledDays++;if(day<today&&!entryByDay.has(day))absent++;}
   if(scheduled){scheduledDays++;if(isActive&&day<today&&!entryByDay.has(day))absentDates.push(day);}
  }
- return {month,present:totals.present,late:totals.late,absent,scheduledDays,paidLeaveDays:leave.paid_leave,
-   salaryDeductionLeaveDays:leave.deduction_leave,automaticLeaves,allowedLeaves:1};
  const leaveDates=[];
  for(const leave of leaveRows.rows){
   const from=leave.start_day>start?leave.start_day:start,to=leave.end_day<end?leave.end_day:end;
@@ -289,7 +280,6 @@ return async function handler(req,res) {
   insist(staff.role==='admin','Administrator access required.',403);
   if(body.action==='dashboard') {
    const day=dateValue(body.day||today),month=monthValue(body.month||day.slice(0,7));const teachers=(await pool.query("SELECT id,name,active FROM kv_attendance.staff WHERE role='teacher' AND (created_at AT TIME ZONE 'Asia/Kolkata')::date<=$1 ORDER BY name",[day])).rows;
-   const rows=await Promise.all(teachers.map(async t=>({...t,schedule:await schedule(pool,t.id,day),entry:await entry(pool,t.id,day),monthly:await monthlySummary(pool,t.id,month,today)})));
    const rows=await Promise.all(teachers.map(async t=>({...t,schedule:await schedule(pool,t.id,day),entry:await entry(pool,t.id,day),monthly:await monthlySummary(pool,t.id,month,today,t.active)})));
    const requests=(await pool.query(`SELECT r.*, r.requested_checked_in_at AT TIME ZONE 'Asia/Kolkata' AS requested_local_time,
       e.day::text, e.checked_in_at AS original_checked_in_at, e.status AS original_status, s.name AS teacher_name
@@ -388,3 +378,4 @@ return async function handler(req,res) {
 
 }
 export default createHandler();
+
