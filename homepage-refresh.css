@@ -13,6 +13,9 @@
 }
 .index-page .home-hero .hero-actions { gap: 12px; }
 .index-page .home-hero .hero-actions > a { min-height: 54px; }
+.index-page .home-hero .about-hero-copy h1 { max-width: 760px; }
+.index-page .home-hero .about-hero-copy > p:not(.eyebrow) { max-width: 620px; font-size: clamp(1.04rem,1.5vw,1.25rem); line-height: 1.55; }
+.index-page .home-hero .whatsapp-admissions { border-color: #159b75; color: #087f67; background: #fff; }
 .index-page .program-roadmap-section { padding-top: 24px; }
 .index-page .program-roadmap-section .section-heading { margin-bottom: 18px; }
 .index-page .program-roadmap { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -47,6 +50,27 @@
   font-weight: 900;
   text-align: center;
 }
+.index-page .home-reading-mission {
+  display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:center; gap:28px;
+  padding:clamp(24px,4vw,38px); border:1px solid rgba(17,104,100,.12); border-radius:28px;
+  background:linear-gradient(110deg,#eafbf5,#fff7dc);
+}
+.index-page .home-reading-copy h2 { margin:0 0 8px; color:#153a50; font-size:clamp(1.8rem,3.2vw,2.7rem); line-height:1.05; }
+.index-page .home-reading-copy > p:not(.eyebrow) { max-width:600px; color:var(--muted); line-height:1.6; }
+.index-page .home-reading-steps { display:flex; align-items:center; justify-content:center; gap:clamp(8px,1.5vw,20px); }
+.index-page .home-reading-steps article { display:grid; justify-items:center; gap:6px; min-width:115px; padding:16px 12px; border:1px solid rgba(17,104,100,.12); border-radius:18px; background:rgba(255,255,255,.86); text-align:center; }
+.index-page .home-reading-steps article span { display:grid; place-items:center; min-height:45px; color:#087f77; font-family:"Baloo 2",sans-serif; font-size:1.65rem; font-weight:900; }
+.index-page .home-reading-steps article strong { color:#214d4d; font-size:.88rem; }
+.index-page .reading-step-arrow { color:#ff8061; font-size:1.6rem; font-weight:900; }
+.index-page .home-parent-reviews { padding-top:24px; }
+.index-page .home-parent-reviews .section-heading { margin-bottom:16px; }
+.index-page .home-review-grid { display:grid; grid-template-columns:1fr 1fr auto; align-items:stretch; gap:14px; }
+.index-page .home-review-card,.index-page .home-review-link { padding:20px; border:1px solid rgba(31,49,66,.1); border-radius:20px; background:#fff; }
+.index-page .home-review-card p { color:var(--muted); line-height:1.55; }
+.index-page .home-review-card strong,.index-page .home-review-card small { display:block; }
+.index-page .home-review-card small { margin-top:3px; color:var(--muted); }
+.index-page .home-review-card .review-stars { color:#efa900; letter-spacing:.1em; }
+.index-page .home-review-link { display:flex; align-items:center; justify-content:center; gap:8px; color:#087f77; font-weight:900; text-decoration:none; }
 .index-page .home-life-section { padding-top: 34px; }
 .index-page .home-life-grid {
   display: grid;
@@ -133,6 +157,31 @@
 @keyframes spark-float { 50% { transform:translateY(-7px) rotate(16deg); } }
 @media (prefers-reduced-motion: reduce) { .index-page .journey-connector,.index-page .journey-spark { animation:none; } }
 @media (max-width: 760px) {
+  .index-page .program-roadmap a {
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:8px !important;
+    padding:0 0 15px !important; text-align:left !important;
+  }
+  .index-page .program-roadmap a img {
+    display:block !important; grid-column:1 !important; grid-row:1 !important;
+    width:calc(100% + 2px) !important; height:150px !important; margin:-1px -1px 4px !important;
+    object-fit:cover !important; border-radius:18px 18px 0 0 !important;
+  }
+  .index-page .program-roadmap a span,
+  .index-page .program-roadmap a strong,
+  .index-page .program-roadmap a small { grid-column:1 !important; grid-row:auto !important; margin-inline:12px !important; }
+  .index-page .program-roadmap a span { width:fit-content !important; margin-top:2px !important; }
+  .index-page .program-roadmap a strong { font-size:1.05rem !important; }
+  .index-page .program-roadmap a small { font-size:.78rem !important; }
+  body.index-page .program-roadmap a span,
+  body.index-page .program-roadmap a strong,
+  body.index-page .program-roadmap a small { grid-column:1 !important; grid-row:auto !important; }
+  .index-page .home-reading-mission { grid-template-columns:1fr; gap:16px; padding:22px 18px; }
+  .index-page .home-reading-steps { justify-content:space-between; gap:5px; }
+  .index-page .home-reading-steps article { min-width:0; flex:1 1 0; padding:12px 6px; }
+  .index-page .home-reading-steps article strong { font-size:.75rem; }
+  .index-page .reading-step-arrow { font-size:1.1rem; }
+  .index-page .home-review-grid { grid-template-columns:1fr; }
+  .index-page .home-review-link { min-height:58px; }
   .index-page .program-roadmap,
   .index-page .program-roadmap:has(.stonefield-grade-card) { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .index-page .program-roadmap a img { height: 150px; }
